@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم Talmid Hub | المولد الشامل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary: #1a73e8; --success: #28a745; --bg: #f4f7f6; }
+        body { font-family: 'Tajawal', sans-serif; background: var(--bg); padding: 20px; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 100%; max-width: 900px; margin: auto; }
+        .tool-box { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fafafa; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; text-align: right; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-family: 'Tajawal'; }
+        button { width: 100%; padding: 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px; transition: 0.3s; margin-top: 10px; }
+        .btn-gen { background: #6c5ce7; color: white; }
+        .code-output { margin-top: 20px; display: none; background: #2d3436; padding: 20px; border-radius: 10px; }
+        textarea { width: 100%; height: 150px; background: transparent; color: #9cdcfe; border: 1px solid #444; padding: 10px; font-family: monospace; direction: ltr; resize: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 style="text-align: center; color: var(--primary);">🛠️ مطور أزرار Talmid Hub</h1>
+
+    <div class="tool-box">
+        <h2 style="text-align: right; font-size: 18px;">🔘 مولد الأزرار المنبثقة (Popup)</h2>
+        <div class="grid">
+            <div class="input-group">
+                <label>نص الزر:</label>
+                <input type="text" id="btnText" placeholder="مثال: مشاهدة الدرس">
+            </div>
+            <div class="input-group">
+                <label>رابط الزر (أو الرابط المشفر):</label>
+                <input type="text" id="btnLink" placeholder="https://...">
+            </div>
+        </div>
+        <div class="grid">
+            <div class="input-group">
+                <label>الأيقونة (اختياري):</label>
+                <input type="text" id="btnIcon" placeholder="مثال: fa-eye">
+            </div>
+            <div class="input-group">
+                <label>لون الزر:</label>
+                <select id="btnColor">
+                    <option value="#1a73e8">أزرق احترافي</option>
+                    <option value="#d63031">أحمر جذاب</option>
+                    <option value="#00b894">أخضر مريح</option>
+                    <option value="#6c5ce7">بنفسجي مودرن</option>
+                </select>
+            </div>
+        </div>
+        <button class="btn-gen" onclick="generatePopupButton()">توليد كود زر Popup 🔘</button>
+    </div>
+
+    <div id="output" class="code-output">
+        <h3 style="text-align: right; color: white; margin-top:0;">📋 انسخ الكود وضعه في بلوجر:</h3>
+        <textarea id="finalHTML" readonly></textarea>
+        <button onclick="copyCode()" style="background: var(--success); color: white;">نسخ الكود الآن</button>
+    </div>
+</div>
+
+<script>
+function generatePopupButton() {
+    const text = document.getElementById('btnText').value || "فتح الرابط";
+    const link = document.getElementById('btnLink').value || "#";
+    const color = document.getElementById('btnColor').value;
+    const icon = document.getElementById('btnIcon').value;
+
+    const iconHtml = icon ? `<i class="fa-solid ${icon}" style="margin-left: 10px;"></i>` : '';
+
+    // كود الزر مع جافا سكريبت لفتح نافذة منبثقة
+    const popupHtml = `<div style="text-align: center; margin: 25px 0;">
+    <a href="javascript:void(0);" 
+       onclick="window.open('${link}', 'popup', 'width=700,height=750,scrollbars=yes,resizable=yes'); return false;" 
+       style="background-color: ${color}; color: #ffffff !important; padding: 15px 35px; font-size: 16px; font-weight: bold; text-decoration: none; border-radius: 50px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.15); transition: 0.3s; font-family: 'Tajawal', sans-serif;">
+        ${iconHtml}
+        <span>${text}</span>
+    </a>
+</div>`;
+
+    document.getElementById('finalHTML').value = popupHtml;
+    document.getElementById('output').style.display = 'block';
+    window.scrollTo(0, document.body.scrollHeight);
+}
+
+function copyCode() {
+    const text = document.getElementById("finalHTML");
+    text.select();
+    document.execCommand("copy");
+    alert("تم نسخ الكود! ضعه في تدوينتك الآن.");
+}
+</script>
+
+</body>
+</html>
